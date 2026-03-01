@@ -3,370 +3,142 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Surpresa ❤️</title>
-
+<title>SurpresaLink - Transforme Emoções em Links</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family: Arial, Helvetica, sans-serif;
+}
 
 body{
-    font-family:Arial,sans-serif;
-    background:#000;
-    color:#fff;
-    overflow:hidden;
-}
-
-/* BOTÃO MÚSICA */
-.music-btn{
-    position:fixed;
-    bottom:15px;
-    right:15px;
-    width:40px;
-    height:40px;
-    border-radius:50%;
-    border:none;
-    background:rgba(255,255,255,.15);
-    color:white;
-    font-size:16px;
-    cursor:pointer;
-    backdrop-filter:blur(5px);
-    z-index:999;
-    display:none;
-}
-
-/* CHUVA */
-.hearts-rain{
-    position:fixed;
-    inset:0;
-    pointer-events:none;
-    z-index:1;
-    display:none;
-}
-.heart-rain{
-    position:absolute;
-    top:-20px;
-    animation:cair linear forwards;
-    opacity:.6;
-}
-@keyframes cair{to{transform:translateY(110vh);opacity:0;}}
-
-/* CORAÇÕES INICIO */
-.hearts-top{
-    position:fixed;
-    inset:0;
-    pointer-events:none;
-    z-index:5;
-}
-.heart-top{
-    position:absolute;
-    bottom:-50px;
-    animation:subir 6s linear infinite;
-}
-@keyframes subir{
-0%{transform:translateY(0);opacity:1}
-100%{transform:translateY(-110vh);opacity:0}
-}
-
-/* INICIO */
-#inicio{
-position:fixed;
-inset:0;
-display:flex;
-justify-content:center;
-align-items:center;
-background:#000;
-z-index:10;
-}
-
-button{
-padding:15px 25px;
-font-size:18px;
-border:none;
-border-radius:30px;
-background:#ff4d6d;
+background: linear-gradient(135deg,#ff4e8b,#ff8fab);
 color:white;
-cursor:pointer;
-box-shadow:0 0 20px rgba(255,77,109,.7);
-margin-top:20px;
+text-align:center;
 }
 
-/* VIDEO */
-#videoWrapper{
-position:fixed;
-inset:0;
-display:none;
-background:#000;
-z-index:9;
-}
-#player{
-position:absolute!important;
-width:100%!important;
-height:100%!important;
+header{
+padding:60px 20px;
 }
 
-/* SEGUNDA PARTE */
-#segundaParte{
-display:none;
-background:linear-gradient(180deg,#140016,#2a0033,#000);
-overflow:auto;
-min-height:100vh;
-animation:fade 1.5s ease forwards;
-position:relative;
-z-index:2;
-}
-@keyframes fade{from{opacity:0}to{opacity:1}}
-
-.hero{
-padding:80px 20px 40px;
-display:flex;
-flex-direction:column;
-align-items:center;
+h1{
+font-size:40px;
+margin-bottom:15px;
 }
 
-.foto-container{
+p{
+font-size:18px;
+margin-bottom:20px;
+}
+
+.btn{
+display:inline-block;
+padding:15px 30px;
 background:white;
-padding:15px 15px 35px;
-border-radius:50%;
-box-shadow:0 20px 40px rgba(0,0,0,.6);
+color:#ff4e8b;
+border-radius:30px;
+text-decoration:none;
+font-weight:bold;
+margin-top:20px;
+transition:0.3s;
+}
+
+.btn:hover{
+background:#ffe3ec;
+}
+
+section{
+padding:60px 20px;
+background:white;
+color:#333;
+}
+
+.section-title{
+font-size:30px;
 margin-bottom:40px;
 }
-.foto-redonda{
-width:280px;
-height:280px;
-object-fit:cover;
-border-radius:50%;
-}
 
-/* CONTADOR */
-.contador-box{
-background:rgba(255,255,255,.08);
-border:1px solid rgba(255,255,255,.2);
-padding:30px;
-border-radius:25px;
-width:95%;
-max-width:700px;
-text-align:center;
-}
-#contador{
-margin-top:25px;
+.cards{
 display:flex;
-flex-wrap:wrap;
-justify-content:center;
+flex-direction:column;
 gap:20px;
+max-width:500px;
+margin:0 auto;
 }
-.bloco{
-background:rgba(255,77,109,.15);
-border:1px solid rgba(255,77,109,.4);
-padding:20px 15px;
-border-radius:15px;
-min-width:90px;
-}
-.numero{font-size:26px;font-weight:bold;color:#ff4d6d}
-.label{font-size:14px;margin-top:5px}
 
-/* GALERIA */
-.galeria{
-display:flex;
-flex-wrap:wrap;
-justify-content:center;
-gap:25px;
-padding:60px 20px;
-}
-.polaroid{
-background:white;
-padding:10px 10px 25px;
-width:200px;
-border-radius:8px;
-box-shadow:0 10px 25px rgba(0,0,0,.6);
-cursor:pointer;
-}
-.polaroid img{width:100%;border-radius:5px}
-
-/* MODAL */
-.modal{
-display:none;
-position:fixed;
-inset:0;
-background:rgba(0,0,0,.85);
-justify-content:center;
-align-items:center;
-padding:20px;
-}
-.modal-content{
-background:#111;
+.card{
+background:#ffe3ec;
 padding:25px;
 border-radius:15px;
-max-width:400px;
 }
 
-/* CARROSSEL */
-.carrossel-final{
-background:black;
-padding:60px 0;
-display:flex;
-justify-content:center;
-}
-.carousel-container{
-width:85%;
-max-width:380px;
-overflow:hidden;
-}
-.carousel-track{
-display:flex;
-transition:transform .4s ease;
-}
-.carousel-slide{
-min-width:100%;
-display:flex;
-justify-content:center;
-}
-.carousel-slide img{
-width:100%;
-height:450px;
-object-fit:cover;
-border-radius:20px;
-}
-
-/* FINAL */
-.final-texto{
-max-width:700px;
-margin:80px auto;
-font-size:20px;
-line-height:1.6;
-padding:20px;
-text-align:center;
-}
-.mensagem-final{
-text-align:center;
-padding:60px 20px;
-display:none;
-font-size:20px;
-line-height:1.8;
-max-width:700px;
-margin:auto;
+footer{
+padding:30px;
+background:#ff4e8b;
+font-size:14px;
 }
 </style>
 </head>
 
 <body>
 
-<div class="hearts-top" id="heartsTop"></div>
-<div class="hearts-rain" id="heartsRain"></div>
+<header>
+<h1>SurpresaLink 💖</h1>
+<p>Transforme fotos e frases em uma surpresa inesquecível.</p>
+<a href="#" class="btn">Criar Minha Surpresa</a>
+</header>
 
-<audio id="musica" src="musica.mp3" loop></audio>
-<button class="music-btn" id="musicBtn" onclick="toggleMusica()">🔊</button>
+<section>
+<h2 class="section-title">Como Funciona?</h2>
 
-<div id="inicio">
-<button onclick="iniciar()">Tenho uma surpresa pra você ❤️</button>
+<div class="cards">
+
+<div class="card">
+<h3>1️⃣ Você envia</h3>
+<p>Adicione fotos, mensagens e personalize sua surpresa.</p>
 </div>
 
-<div id="videoWrapper">
-<div id="player"></div>
+<div class="card">
+<h3>2️⃣ Geramos o link</h3>
+<p>O sistema cria uma página exclusiva só para essa pessoa.</p>
 </div>
 
-<div id="segundaParte">
-
-<section class="hero">
-<div class="foto-container">
-<img src="foto-casal.jpg" class="foto-redonda">
+<div class="card">
+<h3>3️⃣ Envie e emocione</h3>
+<p>Compartilhe o link e surpreenda quem você ama.</p>
 </div>
 
-<div class="contador-box">
-<h2>Desde 01/01/2024 ❤️</h2>
-<div id="contador"></div>
-</div>
-</section>
-
-<div class="galeria">
-<div class="polaroid" onclick="abrirTexto(0)"><img src="foto1.jpg"></div>
-<div class="polaroid" onclick="abrirTexto(1)"><img src="foto2.jpg"></div>
-<div class="polaroid" onclick="abrirTexto(2)"><img src="foto3.jpg"></div>
-<div class="polaroid" onclick="abrirTexto(3)"><img src="foto4.jpg"></div>
-<div class="polaroid" onclick="abrirTexto(4)"><img src="foto5.jpg"></div>
-<div class="polaroid" onclick="abrirTexto(5)"><img src="foto6.jpg"></div>
-<div class="polaroid" onclick="abrirTexto(6)"><img src="foto7.jpg"></div>
-<div class="polaroid" onclick="abrirTexto(7)"><img src="foto8.jpg"></div>
-<div class="polaroid" onclick="abrirTexto(8)"><img src="foto9.jpg"></div>
-<div class="polaroid" onclick="abrirTexto(9)"><img src="foto10.jpg"></div>
-</div>
-
-<div class="modal" id="modal" onclick="fechar()">
-<div class="modal-content" id="texto"></div>
-</div>
-
-<div class="final-texto">
-Eu escolheria você todos os dias da minha vida ❤️  
-Cada segundo ao seu lado é a melhor parte da minha história 💞
-</div>
-
-<section class="carrossel-final">
-<div class="carousel-container">
-<div class="carousel-track">
-<div class="carousel-slide"><img src="imagem12.jpg"></div>
-<div class="carousel-slide"><img src="imagem13.jpg"></div>
-<div class="carousel-slide"><img src="imagem14.jpg"></div>
-<div class="carousel-slide"><img src="imagem15.jpg"></div>
-<div class="carousel-slide"><img src="imagem16.jpg"></div>
-<div class="carousel-slide"><img src="imagem17.jpg"></div>
-</div>
 </div>
 </section>
 
-<div style="text-align:center;">
-<button onclick="mostrarMensagemFinal()">Clique aqui ❤️</button>
+<section>
+<h2 class="section-title">Perfeito Para:</h2>
+
+<div class="cards">
+
+<div class="card">
+<p>💍 Pedido de namoro</p>
 </div>
 
-<div class="mensagem-final" id="mensagemFinal"></div>
-
+<div class="card">
+<p>🎂 Aniversário</p>
 </div>
 
-<script src="https://www.youtube.com/iframe_api"></script>
+<div class="card">
+<p>❤️ Declaração surpresa</p>
+</div>
 
-<script>
-let player;
-let playerPronto=false;
+<div class="card">
+<p>🎉 Datas especiais</p>
+</div>
 
-function iniciar(){
-document.getElementById("inicio").style.display="none";
-document.getElementById("videoWrapper").style.display="block";
-if(playerPronto){player.playVideo();}
-}
+</div>
+</section>
 
-function onYouTubeIframeAPIReady(){
-player=new YT.Player('player',{
-videoId:'BC2eZSt9z38',
-events:{
-onReady:function(){playerPronto=true;},
-onStateChange:function(e){
-if(e.data===0){
-document.getElementById("videoWrapper").style.display="none";
-document.getElementById("segundaParte").style.display="block";
-document.body.style.overflow="auto";
-iniciarChuvaCoracoes();
-iniciarMusica();
-}
-}
-}
-});
-}
-
-/* MUSICA */
-function iniciarMusica(){
-const audio=document.getElementById("musica");
-audio.play().catch(()=>{});
-document.getElementById("musicBtn").style.display="block";
-}
-
-function toggleMusica(){
-const audio=document.getElementById("musica");
-if(audio.paused){
-audio.play();
-document.getElementById("musicBtn").innerHTML="🔊";
-}else{
-audio.pause();
-document.getElementById("musicBtn").innerHTML="🔇";
-}
-}
-</script>
+<footer>
+© 2026 SurpresaLink - Todos os direitos reservados.
+</footer>
 
 </body>
 </html>
