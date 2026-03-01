@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Criar Surpresa</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+<h2>Criar sua Surpresa 💌</h2>
+
+<input type="text" id="slug" placeholder="ex: ana-e-joao"><br><br>
+<input type="text" id="nome" placeholder="Nome da pessoa"><br><br>
+<textarea id="mensagem" placeholder="Sua mensagem"></textarea><br><br>
+<input type="text" id="foto" placeholder="URL da foto"><br><br>
+<input type="text" id="musica" placeholder="Link da música"><br><br>
+
+<button onclick="criar()">Gerar Surpresa</button>
+
+<script>
+  const supabaseUrl = 'https://ecnjsncpcahrpldgryxj.supabase.co'
+  const supabaseKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVjbmpzbmNwY2FocnBsZGdyeXhqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzIzNzE0ODUsImV4cCI6MjA4Nzk0NzQ4NX0.ojDIjtLD7j3f_Lph7_Jan8DeTXIVxZedr-HA7tuZ6qE'
+
+  const { createClient } = supabase
+  const client = createClient(supabaseUrl, supabaseKey)
+
+  async function criar() {
+    const slug = document.getElementById("slug").value
+    const nome = document.getElementById("nome").value
+    const mensagem = document.getElementById("mensagem").value
+    const foto = document.getElementById("foto").value
+    const musica = document.getElementById("musica").value
+
+    const { error } = await client
+      .from('surpresas')
+      .insert([{ slug, nome, mensagem, foto, musica }])
+
+    if (error) {
+      alert("Erro ao salvar: " + error.message)
+    } else {
+      alert("Surpresa criada com sucesso!")
+      window.location.href = "/" + slug
+    }
+  }
+</script>
+
+</body>
+</html>
